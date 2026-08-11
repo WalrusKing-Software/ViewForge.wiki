@@ -328,3 +328,14 @@ Use this template when a choice would otherwise be re-litigated later.
 **Rejected.** What else was considered, and why not?
 
 **Consequences.** What becomes easier? What becomes harder? What did we accept?
+```
+
+## Related pages
+
+- [Architecture](Architecture) for the module boundaries and rendering model these decisions shape
+- [Data Model](Data-Model) for the IR and `.vforge` format behind ADR-005, ADR-006, and ADR-016
+- [Features](Features) for the capabilities behind the milestone ADRs (M4 through M8)
+- [Technical Notes](Technical-Notes) for the hard problems behind ADR-002, ADR-018, and ADR-019
+- [Security](Security) for the GC, DS, and FW requirements cited by ADR-010, ADR-018, and ADR-019
+- [Scope and Roadmap](Scope-and-Roadmap) for the phase order behind ADR-003 and ADR-004
+- [Getting Started](Getting-Started) for the Git Flow workflow behind ADR-012
