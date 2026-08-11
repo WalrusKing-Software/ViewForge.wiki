@@ -10,7 +10,7 @@
 * [Data Model](Data-Model)
 * [Features](Features)
 * [Technical Notes](Technical-Notes)
-* [Architecture Decisions](Decisions)
+* [Architecture Decisions](Architecture-Decisions)
 
 **Development**
 * [Getting Started](Getting-Started)
