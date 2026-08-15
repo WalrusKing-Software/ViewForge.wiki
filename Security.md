@@ -178,4 +178,4 @@ Once public, add a `SECURITY.md` at the repository root with a private disclosur
 - [Data Model](Data-Model) for `RawExpression`, asset paths, and the `.vforge` format treated as untrusted input
 - [Features](Features) for F4, the dynamic JAR loading feature gated on this page
 - [Scope and Roadmap](Scope-and-Roadmap) for the offline, local-first stance that removes whole threat categories
-- [Architecture Decisions](Decisions) for ADR-011, no network access in v1
+- [Architecture Decisions](Architecture-Decisions) for ADR-011, no network access in v1

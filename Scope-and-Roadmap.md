@@ -47,8 +47,8 @@ Additional explicit non-features for v1 include:
 
 | Phase | Target | Status |
 | --- | --- | --- |
-| 1 | Compose Desktop (JVM) | In progress |
-| 2 | Android target | Planned |
+| 1 | Compose Desktop (JVM) | **Complete — released as v0.1.0 (2026-08-14)** |
+| 2 | Android target | Planned (next) |
 | 3 | iOS target | Blocked on macOS hardware |
 | 4 | Web target, Kotlin/Wasm | Planned, experimental |
 | 5 | Framework package SDK for non-Compose frameworks | Future |
@@ -57,7 +57,9 @@ Each phase must be end-to-end complete and used for real work before the next ph
 
 ## Phase 1: Compose Desktop
 
-Status: In progress.
+Status: **Complete — released as v0.1.0 (2026-08-14).** All exit criteria below are met, and the
+editor has been used to build real screens. Milestones M0–M10 are done, including signed native
+installers (M10).
 
 Goal: build a non-trivial desktop screen in the editor, export it, compile and run it outside the editor, and have it look the same.
 
@@ -182,13 +184,16 @@ The long-term goal of framework packages creates pressure to generalize early.
 
 The mitigation is that the SPI boundary exists from day one, but only one implementation, Compose, is written until Phase 5. Abstractions are revised against a second real implementation, not guessed in advance.
 
-## Open planning questions
+## Planning questions — resolved for v0.1.0
 
-The following items are recorded in the project plan as open questions or decisions to be confirmed:
+The following items were open during planning and were decided for the first release:
 
-- License choice before first public release.
-- Whether to use Jewel for IntelliJ-style editor chrome or plain Material 3. Jewel requires accepting a JetBrains Runtime dependency.
-- Whether to use Conveyor for cross-OS builds and updates or standard Compose Desktop packaging.
-- Export model: whether ViewForge should own a generated directory and regenerate it wholesale, or write individual files into a user-managed project. The project plan currently recommends owning a dedicated generated directory.
-- Whether the editor should ever invoke Gradle. The v1 recommendation is no.
-- AI assistance in the editor is deferred entirely from v1 planning because it adds network, key-management, and prompt-injection surface without Phase 1 benefit.
+- **License:** Apache License 2.0 (chosen before the v0.1.0 release; see the repository `LICENSE`).
+- **Editor chrome:** plain Material 3, not Jewel — avoiding the JetBrains Runtime dependency.
+- **Packaging:** standard Compose Desktop packaging via vanilla jpackage, not Conveyor (ADR-022);
+  a tag-triggered workflow produces signed Windows/Linux installers with published checksums.
+- **Export model:** ViewForge owns a generated directory and regenerates it wholesale — safe
+  regeneration replaces its own output and refuses to clobber unowned files (feature G10, ADR-029).
+- **Gradle invocation:** the editor does not invoke Gradle; it generates source that the user builds.
+- **AI assistance:** deferred entirely from v1, as it adds network, key-management, and
+  prompt-injection surface without Phase 1 benefit.

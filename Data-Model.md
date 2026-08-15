@@ -4,7 +4,8 @@ This page defines the intermediate representation, or IR, and the `.vforge` proj
 
 Everything else in the system is downstream of this model. Changes here are expensive, so this page should be treated as the contract.
 
-Current schema version: 1.
+Current schema version: 2. (Version 2 added component parameters via `PropValue.ParamRef`; see
+the PropValue section and Versioning below. ADR-028.)
 
 ## Design requirements
 
@@ -90,7 +91,9 @@ A reusable component is a user-defined composable that can be reused across scre
 }
 ```
 
-Instances reference reusable components through a node whose `type` is `"vforge.userComponent"`. Its props carry the referenced component ID under the `componentId` key, plus argument values.
+Instances reference reusable components through a node whose `type` is `"vforge.userComponent"`. Its props carry the referenced component ID under the `componentId` key, plus argument values keyed by parameter name. An instance is a **reference resolved at render and codegen time, never inlined** — which is what makes every instance update when the definition is edited (ADR-024).
+
+Parameters (schema 2) connect the two sides: a node inside the component's `root` references a parameter with `PropValue.ParamRef(param)`, and an instance supplies the argument value as an ordinary `PropValue` in its own props under the parameter name. Codegen emits each component as a `@Composable fun` with typed parameters and each instance as a call passing the arguments; render resolves each `ParamRef` against the instance's args, falling back to the parameter default (ADR-028).
 
 Cycle detection is required. A user component must not, directly or transitively, contain itself. This must be validated on every mutation, not only on save, because a cycle will hang the renderer.
 
@@ -182,6 +185,10 @@ sealed interface PropValue {
     @Serializable
     @SerialName("binding")
     data class StateBinding(val path: String) : PropValue
+
+    @Serializable
+    @SerialName("param")
+    data class ParamRef(val param: String) : PropValue
 }
 ```
 
@@ -194,6 +201,16 @@ The value kinds are:
 | `resource` | A reference to an asset by asset ID. |
 | `expression` | A raw Kotlin expression escape hatch. |
 | `binding` | Reserved for state binding in Phase 2 or later. |
+| `param` | A reference to a reusable component's parameter (schema 2). |
+
+### ParamRef — component parameters (schema 2)
+
+`ParamRef` is only meaningful inside a reusable component's `root`: it names one of the component's
+`parameters`. At render and codegen time it resolves against the argument value the *instance*
+supplies, falling back to the parameter's `default`; it is never evaluated. Adding a new member to
+the *closed* `PropValue` hierarchy is forward-incompatible — a v1-only build cannot deserialize
+`{"kind":"param"}` — so it took the schema to **version 2** (unlike an additive optional field). The
+1→2 migration only stamps the version. (ADR-028.)
 
 ### RawExpression escape hatch
 
@@ -564,4 +581,4 @@ The following decisions directly shape this data model:
 - Generated `.kt` files are output artifacts.
 - Schema changes require migrations, fixtures, and version bumps.
 
-Full records are on the [Architecture Decisions](Decisions) page.
+Full records are on the [Architecture Decisions](Architecture-Decisions) page.

@@ -1,6 +1,16 @@
 # Features
 
-This page is the feature backlog for ViewForge. Features are written as user-visible capabilities with acceptance criteria, so each one can be turned into an issue directly.
+This page catalogs ViewForge's user-visible capabilities with acceptance criteria, so each one can be turned into an issue directly.
+
+## Status (v0.1.0)
+
+**Every P0, P1, and P2 feature listed below shipped in v0.1.0 (Phase 1, Compose Desktop).** The tables are the acceptance spec each feature was built and tested against. Items explicitly scoped to a later phase remain unbuilt and are called out inline:
+
+- **Phase 2+:** `I9` responsive overrides, `G9` per-target source-set routing, `NavigationBar`.
+- **Phase 5:** `F4`–`F6` dynamic framework-package loading, manager UI, and SDK.
+- **Deferred (P3):** `H6` import theme from existing Kotlin (needs parsing).
+
+**Known v0.1.0 limitation:** there is no in-app image-file import yet — `Image` resolves the bundled sample assets from the classpath, and the inspector picker lists only assets already in the project, so `Image` cannot be pointed at a user's own file in a new project (ADR-021, tracked follow-up).
 
 ## Priority key
 
@@ -57,7 +67,7 @@ The Phase 1 component set is deliberately small. Resist expanding this list befo
 | P2a | Drag from palette to canvas | P0 | Drop position determines parent and index. |
 | P3a | Search and filter | P0 | Type-ahead filtering by name and category. |
 | P4a | Insert into tree panel | P1 | Can add via the tree as well as the canvas, needed when targets are tiny. |
-| P5a | Favorites and recent | P2 | No acceptance criteria yet. |
+| P5a | Favorites and recent | P2 | With the search blank, ★ Favorites (user-pinned, persisted) and Recent (auto-tracked, session-only) sections sit above the categories; a star on each row pins/unpins. |
 | P6a | Custom user components in palette | P1 | User-defined components appear alongside built-ins. |
 
 ## Tree and layers panel
@@ -69,7 +79,7 @@ The Phase 1 component set is deliberately small. Resist expanding this list befo
 | T3 | Rename nodes | P0 | Sets `Node.name`; shown in tree; does not affect codegen structure. |
 | T4 | Lock and hide toggles | P1 | `locked` prevents selection; `hidden` removes from render and codegen. |
 | T5 | Keyboard navigation | P1 | Arrow keys traverse, Enter renames, Delete removes. |
-| T6 | Search within tree | P2 | No acceptance criteria yet. |
+| T6 | Search within tree | P2 | Type-ahead filter by name/type; matches keep their ancestor path and force-expand; a no-match message shows for an empty result. |
 
 ## Property inspector
 
@@ -96,7 +106,7 @@ The Phase 1 component set is deliberately small. Resist expanding this list befo
 | D5 | Copy, paste, duplicate | P0 | Fresh IDs generated; paste targets current selection. |
 | D6 | Multiple screens per project | P0 | Screen switcher; each exports its own composable. |
 | D7 | Reusable user components | P1 | Extract selection to component; instance references update on edit. Cycle detection enforced. |
-| D8 | Recent projects list | P1 | No acceptance criteria yet. |
+| D8 | Recent projects list | P1 | File → Open Recent submenu of recently opened/saved projects, most-recent-first; a stale path reports and drops itself. |
 | D9 | Schema migration on load | P0 | Older files migrate with a backup written first. |
 
 ## Theming
@@ -132,7 +142,7 @@ The Phase 1 component set is deliberately small. Resist expanding this list befo
 | S1 | Dockable and resizable panels | P0 | Layout persists across sessions. |
 | S2 | Keyboard shortcuts | P0 | Standard set; discoverable in menus. |
 | S3 | Editor light and dark theme | P1 | Independent of the project's theme; do not conflate them. |
-| S4 | Command palette | P2 | No acceptance criteria yet. |
+| S4 | Command palette | P2 | Ctrl+Shift+P opens a fuzzy launcher over the editor's actions (File/Edit/View, go-to-screen, add-component); disabled commands are greyed. |
 | S5 | Preferences | P1 | Autosave interval, history depth, default export path. |
 | S6 | Crash reporter (local only) | P1 | Writes a local log; no network transmission. |
 
@@ -167,4 +177,4 @@ Recorded so they are decisions, not oversights:
 - [Architecture](Architecture) for the rendering model and framework package system
 - [Data Model](Data-Model) for the IR these features operate on
 - [Technical Notes](Technical-Notes) for the hard problems behind several of these features
-- [Architecture Decisions](Decisions) for the reasoning behind scope choices
+- [Architecture Decisions](Architecture-Decisions) for the reasoning behind scope choices

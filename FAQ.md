@@ -52,8 +52,8 @@ Compose's `Modifier` chain is non-commutative. `Modifier.padding(8.dp).backgroun
 
 ### Will ViewForge support Android, iOS, and Web?
 Yes, in phases. 
-- **Phase 1 (Current):** Compose Desktop (JVM).
-- **Phase 2:** Android target (source-set-aware output, device preview frames).
+- **Phase 1 (Complete — v0.1.0):** Compose Desktop (JVM).
+- **Phase 2 (Next):** Android target (source-set-aware output, device preview frames).
 - **Phase 3:** iOS target (currently blocked on macOS hardware for verification).
 - **Phase 4:** Web target (Kotlin/Wasm, explicitly experimental).
 Each phase must be end-to-end complete and dogfooded before the next begins. (See Scope and Roadmap)

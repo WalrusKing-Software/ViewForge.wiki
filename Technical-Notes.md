@@ -160,4 +160,4 @@ All three are needed. Each catches a class the others miss.
 - [Features](Features) for the capabilities these hard problems sit behind
 - [Security](Security) for GC-1 and GC-2, the codegen integrity requirements referenced in note 14
 - [Getting Started](Getting-Started) for the JDK 21 toolchain described in note 12
-- [Architecture Decisions](Decisions) for the reasoning behind the interpreted canvas and modifier ordering
+- [Architecture Decisions](Architecture-Decisions) for the reasoning behind the interpreted canvas and modifier ordering

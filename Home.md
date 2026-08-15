@@ -6,7 +6,14 @@ While Compose is the first supported framework, ViewForge is architected from th
 
 ## Current Status
 
-**Pre-alpha.** Phase 1 (Compose Desktop target) is currently in progress. Nothing here is stable yet.
+**v0.1.0 released (2026-08-14) — Phase 1 (Compose Desktop) is feature-complete.** The editor builds,
+edits, themes, and exports a non-trivial Compose Desktop screen end to end, with signed native
+installers for Windows and Linux. See the [Changelog](https://forgejo.thortower.net/WalrusKing-Software/ViewForge/src/branch/main/CHANGELOG.md)
+for the full v0.1.0 feature list. Phase 2 (Android) is the next target; see
+[Scope and Roadmap](Scope-and-Roadmap).
+
+Two documented v0.1.0 limitations: there is no in-app image-file import yet (`Image` resolves the
+bundled sample assets only), and Compose targets beyond Desktop are later phases.
 
 ## Core Principles
 
@@ -29,7 +36,7 @@ Dive into the documentation to learn more about the project, its architecture, a
 * **[Data Model](Data-Model)** - The Intermediate Representation (IR) and the `.vforge` project file schema.
 * **[Features](Features)** - The feature backlog, supported Compose components, and the Phase 1 modifier allowlist.
 * **[Technical Notes](Technical-Notes)** - Known hard problems, deep dives, and implementation details.
-* **[Architecture Decisions](Decisions)** - Architecture Decision Records (ADRs) detailing non-obvious choices, including what was rejected and why.
+* **[Architecture Decisions](Architecture-Decisions)** - Architecture Decision Records (ADRs) detailing non-obvious choices, including what was rejected and why.
 
 ### Development and Operations
 * **[Contributing](Contributing)** - Git Flow branching strategy, commit conventions, and the working agreement for human and AI contributors.

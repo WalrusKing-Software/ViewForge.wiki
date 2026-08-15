@@ -13,7 +13,7 @@ Read the documentation relevant to the area you are changing before implementing
 | A specific feature | [Features](Features) (has acceptance criteria) |
 | Codegen, canvas, hit-testing, performance | [Technical Notes](Technical-Notes) |
 | File I/O, packages, parsing untrusted input | [Security](Security) |
-| "Why is it done this way?" | [Architecture Decisions](Decisions) |
+| "Why is it done this way?" | [Architecture Decisions](Architecture-Decisions) |
 
 ## Non-negotiable rules
 
@@ -356,6 +356,6 @@ Ask. Specifically:
 
 - [Getting Started](Getting-Started) for local setup and the JDK 21 toolchain
 - [Scope and Roadmap](Scope-and-Roadmap) for the milestones that gate releases
-- [Architecture Decisions](Decisions) for ADR-012 (Git Flow) and the rejected trunk-based model
+- [Architecture Decisions](Architecture-Decisions) for ADR-012 (Git Flow) and the rejected trunk-based model
 - [Security](Security) for the pre-release checklist referenced in the release workflow
 - [Data Model](Data-Model) for `.vforge` schema versioning, independent of app versions

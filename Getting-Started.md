@@ -2,7 +2,7 @@
 
 ViewForge is a Compose Desktop application written in Kotlin/JVM. It runs on Windows, macOS, and Linux.
 
-The current development phase is Phase 1: Compose Desktop target only.
+Phase 1 (Compose Desktop) is complete and released as v0.1.0; Phase 2 (Android) is the next target. The instructions below build and run the editor from source.
 
 ## Prerequisites
 
@@ -79,7 +79,7 @@ Before making changes, read the documentation relevant to the area being changed
 - [Features](Features) for feature acceptance criteria
 - [Technical Notes](Technical-Notes) for codegen, canvas, hit-testing, and performance
 - [Security](Security) for file I/O, framework packages, and untrusted input
-- [Architecture Decisions](Decisions) for accepted and rejected design choices
+- [Architecture Decisions](Architecture-Decisions) for accepted and rejected design choices
 - [Contributing](Contributing) for branching, commits, and workflow rules
 
 When contributing code, branch from `develop`, not `main`. `main` holds only released code. `hotfix/*` branches are the exception and are used only for bugs in already-released versions.

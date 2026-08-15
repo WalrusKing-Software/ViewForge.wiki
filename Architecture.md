@@ -362,4 +362,4 @@ The following decisions directly shape this architecture:
 - KotlinPoet for code generation.
 - The Compose renderer seam lives in `editor/canvas`, not `core/spi`.
 
-Full records are on the [Architecture Decisions](Decisions) page.
+Full records are on the [Architecture Decisions](Architecture-Decisions) page.
