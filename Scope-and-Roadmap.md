@@ -47,7 +47,7 @@ Additional explicit non-features for v1 include:
 
 | Phase | Target | Status |
 | --- | --- | --- |
-| 1 | Compose Desktop (JVM) | **Complete — released as v0.1.0 (2026-08-14)** |
+| 1 | Compose Desktop (JVM) | **Feature-complete — shipping as v0.1.0-alpha-1** |
 | 2 | Android target | Planned (next) |
 | 3 | iOS target | Blocked on macOS hardware |
 | 4 | Web target, Kotlin/Wasm | Planned, experimental |
@@ -57,9 +57,9 @@ Each phase must be end-to-end complete and used for real work before the next ph
 
 ## Phase 1: Compose Desktop
 
-Status: **Complete — released as v0.1.0 (2026-08-14).** All exit criteria below are met, and the
-editor has been used to build real screens. Milestones M0–M10 are done, including signed native
-installers (M10).
+Status: **Feature-complete — shipping as v0.1.0-alpha-1 (first public alpha).** All exit criteria below
+are met, and the editor has been used to build real screens. Milestones M0–M10 are done; the alpha
+ships an **unsigned** Windows installer (signing is a later release-engineering step).
 
 Goal: build a non-trivial desktop screen in the editor, export it, compile and run it outside the editor, and have it look the same.
 
@@ -184,11 +184,11 @@ The long-term goal of framework packages creates pressure to generalize early.
 
 The mitigation is that the SPI boundary exists from day one, but only one implementation, Compose, is written until Phase 5. Abstractions are revised against a second real implementation, not guessed in advance.
 
-## Planning questions — resolved for v0.1.0
+## Planning questions — resolved for v0.1.0-alpha-1
 
 The following items were open during planning and were decided for the first release:
 
-- **License:** Apache License 2.0 (chosen before the v0.1.0 release; see the repository `LICENSE`).
+- **License:** Apache License 2.0 (chosen before the v0.1.0-alpha-1 release; see the repository `LICENSE`).
 - **Editor chrome:** plain Material 3, not Jewel — avoiding the JetBrains Runtime dependency.
 - **Packaging:** standard Compose Desktop packaging via vanilla jpackage, not Conveyor (ADR-022);
   a tag-triggered workflow produces signed Windows/Linux installers with published checksums.

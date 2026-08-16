@@ -2,15 +2,15 @@
 
 This page catalogs ViewForge's user-visible capabilities with acceptance criteria, so each one can be turned into an issue directly.
 
-## Status (v0.1.0)
+## Status (v0.1.0-alpha-1)
 
-**Every P0, P1, and P2 feature listed below shipped in v0.1.0 (Phase 1, Compose Desktop).** The tables are the acceptance spec each feature was built and tested against. Items explicitly scoped to a later phase remain unbuilt and are called out inline:
+**Every P0, P1, and P2 feature listed below shipped in v0.1.0-alpha-1 (Phase 1, Compose Desktop).** The tables are the acceptance spec each feature was built and tested against. Items explicitly scoped to a later phase remain unbuilt and are called out inline:
 
 - **Phase 2+:** `I9` responsive overrides, `G9` per-target source-set routing, `NavigationBar`.
 - **Phase 5:** `F4`–`F6` dynamic framework-package loading, manager UI, and SDK.
 - **Deferred (P3):** `H6` import theme from existing Kotlin (needs parsing).
 
-**Known v0.1.0 limitation:** there is no in-app image-file import yet — `Image` resolves the bundled sample assets from the classpath, and the inspector picker lists only assets already in the project, so `Image` cannot be pointed at a user's own file in a new project (ADR-021, tracked follow-up).
+**Known v0.1.0-alpha-1 limitation:** there is no in-app image-file import yet — `Image` resolves the bundled sample assets from the classpath, and the inspector picker lists only assets already in the project, so `Image` cannot be pointed at a user's own file in a new project (ADR-021, tracked follow-up).
 
 ## Priority key
 
