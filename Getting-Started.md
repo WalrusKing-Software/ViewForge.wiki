@@ -2,7 +2,7 @@
 
 ViewForge is a Compose Desktop application written in Kotlin/JVM. It runs on Windows, macOS, and Linux.
 
-Phase 1 (Compose Desktop) is feature-complete and shipping as v0.1.0-alpha-1 (first public alpha); Phase 2 (Android) is the next target. The instructions below build and run the editor from source.
+Phase 1 (Compose Desktop) is feature-complete and released as v0.1.0-alpha-1 (first public alpha); Phase 2 (Android) is the next target. The instructions below build and run the editor from source.
 
 ## Prerequisites
 

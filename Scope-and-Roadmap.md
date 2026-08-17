@@ -47,7 +47,7 @@ Additional explicit non-features for v1 include:
 
 | Phase | Target | Status |
 | --- | --- | --- |
-| 1 | Compose Desktop (JVM) | **Feature-complete — shipping as v0.1.0-alpha-1** |
+| 1 | Compose Desktop (JVM) | **Feature-complete — released as v0.1.0-alpha-1** |
 | 2 | Android target | Planned (next) |
 | 3 | iOS target | Blocked on macOS hardware |
 | 4 | Web target, Kotlin/Wasm | Planned, experimental |
@@ -57,9 +57,9 @@ Each phase must be end-to-end complete and used for real work before the next ph
 
 ## Phase 1: Compose Desktop
 
-Status: **Feature-complete — shipping as v0.1.0-alpha-1 (first public alpha).** All exit criteria below
+Status: **Feature-complete — released as v0.1.0-alpha-1 (first public alpha).** All exit criteria below
 are met, and the editor has been used to build real screens. Milestones M0–M10 are done; the alpha
-ships an **unsigned** Windows installer (signing is a later release-engineering step).
+shipped an **unsigned** Windows installer (signing is a later release-engineering step).
 
 Goal: build a non-trivial desktop screen in the editor, export it, compile and run it outside the editor, and have it look the same.
 

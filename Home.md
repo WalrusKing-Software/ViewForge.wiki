@@ -7,7 +7,7 @@ While Compose is the first supported framework, ViewForge is architected from th
 ## Current Status
 
 **v0.1.0-alpha-1 — first public alpha; Phase 1 (Compose Desktop) is feature-complete.** The editor
-builds, edits, themes, and exports a non-trivial Compose Desktop screen end to end, and ships an
+builds, edits, themes, and exports a non-trivial Compose Desktop screen end to end, and shipped an
 **unsigned** Windows installer (`.msi`/`.exe`). See the [Changelog](https://forgejo.thortower.net/WalrusKing-Software/ViewForge/src/branch/main/CHANGELOG.md)
 for the full feature list. Early software — expect rough edges. Phase 2 (Android) is the next target;
 see [Scope and Roadmap](Scope-and-Roadmap).
