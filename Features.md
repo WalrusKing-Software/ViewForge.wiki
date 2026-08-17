@@ -10,7 +10,7 @@ This page catalogs ViewForge's user-visible capabilities with acceptance criteri
 - **Phase 5:** `F4`–`F6` dynamic framework-package loading, manager UI, and SDK.
 - **Deferred (P3):** `H6` import theme from existing Kotlin (needs parsing).
 
-**Known v0.1.0-alpha-1 limitation:** there is no in-app image-file import yet — `Image` resolves the bundled sample assets from the classpath, and the inspector picker lists only assets already in the project, so `Image` cannot be pointed at a user's own file in a new project (ADR-021, tracked follow-up).
+**Image import (#141):** the inspector's `Image` source picker offers **Import image…**, which copies a file off disk into the project's sidecar `assets/` directory and points the node at it in one undoable step. It requires a saved project (assets are copied beside the `.vforge` file), and is hardened per Security §7 — a size/dimension cap rejects oversized files and decompression bombs before decode, the format is sniffed from content rather than the extension, and the image is re-encoded on import to strip EXIF/other metadata. The Gradle export copies referenced assets so an exported project runs unmodified (ADR-021).
 
 ## Priority key
 

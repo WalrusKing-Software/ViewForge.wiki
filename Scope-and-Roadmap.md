@@ -191,7 +191,9 @@ The following items were open during planning and were decided for the first rel
 - **License:** Apache License 2.0 (chosen before the v0.1.0-alpha-1 release; see the repository `LICENSE`).
 - **Editor chrome:** plain Material 3, not Jewel — avoiding the JetBrains Runtime dependency.
 - **Packaging:** standard Compose Desktop packaging via vanilla jpackage, not Conveyor (ADR-022);
-  a tag-triggered workflow produces signed Windows/Linux installers with published checksums.
+  the eventual pipeline is a tag-triggered workflow producing signed Windows/Linux installers with
+  published checksums. The v0.1.0-alpha-1 build itself ships **unsigned, Windows-only** — code-signing
+  and Linux packaging are later release-engineering steps.
 - **Export model:** ViewForge owns a generated directory and regenerates it wholesale — safe
   regeneration replaces its own output and refuses to clobber unowned files (feature G10, ADR-029).
 - **Gradle invocation:** the editor does not invoke Gradle; it generates source that the user builds.

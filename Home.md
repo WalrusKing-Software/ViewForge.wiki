@@ -12,8 +12,9 @@ builds, edits, themes, and exports a non-trivial Compose Desktop screen end to e
 for the full feature list. Early software — expect rough edges. Phase 2 (Android) is the next target;
 see [Scope and Roadmap](Scope-and-Roadmap).
 
-Two documented v0.1.0-alpha-1 limitations: there is no in-app image-file import yet (`Image` resolves
-the bundled sample assets only), and Compose targets beyond Desktop are later phases.
+The main documented v0.1.0-alpha-1 limitation is that Compose targets beyond Desktop (Android/iOS/Web)
+are later phases. (Image files can now be imported from disk into a saved project — see the Changelog
+and Features.)
 
 ## Core Principles
 
