@@ -58,7 +58,7 @@ Each phase must be end-to-end complete and used for real work before the next ph
 ## Phase 1: Compose Desktop
 
 Status: **Feature-complete — released as v0.1.0-alpha-1 (first public alpha).** All exit criteria below
-are met, and the editor has been used to build real screens. Milestones M0–M10 are done; the alpha
+are met, and the editor has been used to build real screens. Milestones M0-M10 are done; the alpha
 shipped an **unsigned** Windows installer (signing is a later release-engineering step).
 
 Goal: build a non-trivial desktop screen in the editor, export it, compile and run it outside the editor, and have it look the same.
