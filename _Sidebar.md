@@ -11,6 +11,7 @@
 * [Features](Features)
 * [Technical Notes](Technical-Notes)
 * [Architecture Decisions](Architecture-Decisions)
+* [Compatibility](Compatibility)
 
 **Development**
 * [Getting Started](Getting-Started)
