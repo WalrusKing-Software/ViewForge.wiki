@@ -6,15 +6,19 @@ While Compose is the first supported framework, ViewForge is architected from th
 
 ## Current Status
 
-**v0.1.0-alpha-1 — first public alpha; Phase 1 (Compose Desktop) is feature-complete.** The editor
-builds, edits, themes, and exports a non-trivial Compose Desktop screen end to end, and shipped an
-**unsigned** Windows installer (`.msi`/`.exe`). See the [Changelog](https://forgejo.thortower.net/WalrusKing-Software/ViewForge/src/branch/main/CHANGELOG.md)
-for the full feature list. Early software — expect rough edges. Phase 2 (Android) is the next target;
-see [Scope and Roadmap](Scope-and-Roadmap).
+**v0.4.0-alpha-1 — Phase 4 (Kotlin/Wasm) feature-complete.** Phases 1 (Desktop), 2 (Android), and 4
+(Web/Wasm) have all shipped. The same `.vforge` project exports a Compose Desktop app, an Android app,
+and a Kotlin/Wasm browser app from shared `commonMain` UI. Installers for Windows, Linux, and macOS are
+published as unsigned alphas. See the [Changelog](https://forgejo.thortower.net/WalrusKing-Software/ViewForge/src/branch/main/CHANGELOG.md)
+for the full feature list. Early software — expect rough edges.
 
-The main documented v0.1.0-alpha-1 limitation is that Compose targets beyond Desktop (Android/iOS/Web)
-are later phases. (Image files can now be imported from disk into a saved project — see the Changelog
-and Features.)
+Key capabilities added since Phase 1:
+- **Phase 2 (v0.3.0-alpha-1):** Android target export, screen-to-screen navigation, per-breakpoint responsive
+  overrides with inspector editing, Android accessibility advisories, and images via `Res.drawable`.
+- **Phase 4 (v0.4.0-alpha-1):** Kotlin/Wasm browser export via `CanvasBasedWindow`; web preview profiles in
+  the frame selector; a two-tier CI gate (Forgejo build + GitHub Actions headless-Chrome browser test).
+
+Phase 3 (iOS) is permanently skipped (no Apple hardware). Phase 5 (framework package SDK) is future.
 
 ## Core Principles
 

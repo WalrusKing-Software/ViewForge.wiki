@@ -47,10 +47,10 @@ Additional explicit non-features for v1 include:
 
 | Phase | Target | Status |
 | --- | --- | --- |
-| 1 | Compose Desktop (JVM) | **Feature-complete — released as v0.1.0-alpha-1** |
-| 2 | Android target | Planned (next) |
-| 3 | iOS target | Blocked on macOS hardware |
-| 4 | Web target, Kotlin/Wasm | Planned, experimental |
+| 1 | Compose Desktop (JVM) | **Released as v0.1.0-alpha-1** |
+| 2 | Android target | **Released as v0.3.0-alpha-1** |
+| 3 | iOS target | **Permanently skipped — no Apple hardware** |
+| 4 | Web target, Kotlin/Wasm | **Released as v0.4.0-alpha-1 (experimental)** |
 | 5 | Framework package SDK for non-Compose frameworks | Future |
 
 Each phase must be end-to-end complete and used for real work before the next phase begins. A later phase must not be started as a way to avoid a hard problem in the current phase.
@@ -86,37 +86,49 @@ All of the following must pass:
 
 ## Phase 2: Android target
 
-Status: Planned.
+Status: **Released as v0.3.0-alpha-1 (2026-08-31). All exit criteria met.**
 
 ### Phase 2 scope
 
 - Android target exporter with source-set-aware output, such as `commonMain` versus `androidMain`.
 - Device preview frames, including viewport sizing, density scaling, and safe-area or system-bar insets.
 - Android-specific validation warnings, such as touch target minimum sizes.
+- Screen-to-screen navigation via the `Navigate` action, generating a callback and `when`-host `App()`.
+- Per-breakpoint responsive overrides (Material window-size-class: compact/medium/expanded) with inspector
+  per-breakpoint editing and `BoxWithConstraints` codegen.
+- Images via `Res.drawable` in the KMP multiplatform export.
 
 ### Phase 2 exit criteria
 
-- The same project exports to a runnable Android app.
-- Canvas preview in an Android device mode matches the app on a real device or emulator within tolerance.
+- The same project exports to a runnable Android app. ✅
+- Canvas preview in an Android device mode matches the app on a real device or emulator within tolerance. ✅
 
 ## Phase 3: iOS target
 
-Status: blocked on macOS hardware.
+Status: **Permanently skipped** — no Apple hardware available to verify the output.
 
-### Phase 3 scope
-
-- iOS target exporter.
-- iOS device preview frames, including safe areas and notch or Dynamic Island insets.
-
-The verification pipeline requires a Mac with Xcode. Codegen can be written and unit-tested without one, but visual verification cannot be completed without macOS hardware.
-
-iOS support must not be claimed until it has been verified on real hardware. Untested codegen is a liability, not a feature.
+The verification pipeline requires a Mac with Xcode. iOS support must not be claimed until it has been verified on real hardware. This phase is not planned for v1 and will not be revisited until macOS hardware is available.
 
 ## Phase 4: Web target, Kotlin/Wasm
 
-Status: planned, experimental.
+Status: **Released as v0.4.0-alpha-1 (2026-09-03, experimental).**
 
-Compose Multiplatform for web is the least mature of the four targets. Its APIs and tooling are still moving. This phase is explicitly experimental and version-pinned, and should be expected to be revisited.
+Compose Multiplatform for web is the least mature of the four targets. The `CanvasBasedWindow` API is
+`@ExperimentalComposeUiApi`. Generated projects are marked experimental in their README and should pin their
+CMP version, as the `wasmJs {}` Gradle block may need revisiting on upgrades.
+
+### Phase 4 scope
+
+- `WasmTarget` implementing `TargetDefinition`, routing `Main.kt` to `wasmJsMain`.
+- `CanvasBasedWindow` browser entry point with `@file:OptIn(ExperimentalComposeUiApi::class)`.
+- `wasmJsMain/resources/index.html` bootstrap with a `<canvas id="ComposeTarget">` element.
+- Web browser preview profiles in the editor frame selector (1280×800, 1920×1080, 375×812, 768×1024).
+- A two-tier CI gate: structural tests on Forgejo + `wasmJsBrowserTest` via headless Chrome on GitHub Actions.
+
+### Phase 4 exit criteria
+
+- The same `.vforge` project exports a runnable Kotlin/Wasm browser app from shared `commonMain` UI. ✅
+- A CI smoke test proves the Wasm build and runs in a real browser (headless Chrome, GitHub Actions). ✅
 
 ## Phase 5: Framework package SDK
 

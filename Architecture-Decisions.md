@@ -30,17 +30,40 @@ Record format: Context, Decision, Rationale, Rejected, Consequences, Status.
 | ADR-018 | Codegen v1: golden file as contract, in-process compile gate, renderer-married emission | Accepted |
 | ADR-019 | Project export: bundled wrapper, lightweight formatter, split write path | Accepted |
 | ADR-020 | Theming: theme-as-command, project-driven canvas scheme, AppTheme codegen | Accepted |
+| ADR-021 | Image resources: ResourceRef + classpath strategy, Res.drawable migration deferred to Phase 2 | Accepted |
+| ADR-022 | Packaging: vanilla jpackage over Conveyor; per-OS signing in a tagged release workflow | Accepted |
+| ADR-023 | Editor preferences: a dedicated core/prefs store; Phase-1 panels are resizable, not dockable | Accepted |
+| ADR-024 | Reusable components: reference-not-inline, resolved at render and codegen | Accepted |
+| ADR-025 | Crash recovery: an atomic config-dir autosave sidecar, cleared only on a clean state | Accepted |
+| ADR-026 | Device preview frames: a fixed profile registry, per-screen selection as a command | Accepted |
+| ADR-027 | Root-agnostic node editing: one command family edits screens and components alike | Accepted |
+| ADR-028 | Component parameters: a ParamRef prop value, and the schema 1→2 bump it forces | Accepted |
+| ADR-029 | Safe regeneration: a manifest of owned output, header as a fallback signal | Accepted |
+| ADR-030 | Responsive overrides live on the node as an additive per-breakpoint map (schema v7) | Accepted |
+| ADR-031 | Editor chrome stays Material 3, not Jewel | Accepted |
+| ADR-032 | Re-opening ViewForge-owned output: round-trip of own output, not parsing | Accepted |
+| ADR-033 | Cross-project component library: a config-dir folder of per-component files, copied into the document on use | Accepted |
+| ADR-034 | Read-only data binding: screen state, sample data, a repeat node, no evaluation | Accepted |
+| ADR-035 | Interactive state and events: a closed structured action model, no evaluation, consent-acknowledged | Accepted |
+| ADR-036 | KMP multi-target exporter: TargetDefinition routing, commonMain + per-target source sets | Accepted |
+| ADR-037 | Responsive codegen: BoxWithConstraints width-branching, thresholds owned by AndroidTarget | Accepted |
+| ADR-038 | Android compile gate: in-process compilation against Compose-Android, no Android SDK | Accepted |
+| ADR-039 | Screen-to-screen navigation: Navigate action, injected onNavigate callback, App() when-host | Accepted |
+| ADR-040 | Web target (Kotlin/Wasm): CanvasBasedWindow entry, version-pinned, two-tier CI gate | Accepted |
 
 ## Browse by topic
 
-- Platform and application shell: ADR-001, ADR-013, ADR-014
-- Rendering and canvas: ADR-002, ADR-009
+- Platform and application shell: ADR-001, ADR-013, ADR-014, ADR-022, ADR-031
+- Rendering and canvas: ADR-002, ADR-009, ADR-026
 - Scope, phasing, and offline stance: ADR-003, ADR-004, ADR-011
-- Data model and IR: ADR-005, ADR-006, ADR-016
-- Framework packages and SPI: ADR-007, ADR-008, ADR-015
-- Code generation and export: ADR-010, ADR-018, ADR-019
+- Data model and IR: ADR-005, ADR-006, ADR-016, ADR-028, ADR-030
+- Framework packages, SPI, and targets: ADR-007, ADR-008, ADR-015, ADR-036, ADR-037, ADR-040
+- Code generation and export: ADR-010, ADR-018, ADR-019, ADR-021, ADR-029, ADR-032, ADR-038, ADR-039
 - State, history, and undo: ADR-017
 - Theming: ADR-020
+- User components and reuse: ADR-024, ADR-027, ADR-033
+- Data binding and interactivity: ADR-034, ADR-035
+- Editor preferences, panels, and persistence: ADR-023, ADR-025
 - Git workflow and releases: ADR-012
 
 ## Records
@@ -309,6 +332,50 @@ Record format: Context, Decision, Rationale, Rejected, Consequences, Status.
 **Rejected.** A per-field theme command set (needless surface for a small structure). Folding the theme file into `generate()` (breaks the `.single()` golden contract and the SPI's screens-only shape for no gain). A docked theme panel or an inspector tab (competes for the already-tight horizontal space at 1280 px; a modal keeps the four working surfaces intact). Setting `MaterialTheme.typography` on the canvas wrapper (the per-`Text` `resolveTextStyle` path already themes token-referenced text identically to the generated output, so a second resolution path would only add drift risk). No schema change was needed: `Theme` already carries all four maps, so there is no migration.
 
 **Consequences.** Theming is end-to-end and dogfoodable. Adding a themeable modifier/prop picks up the token picker and codegen for free. The `AppTheme` wrapper's property initializers carry KotlinPoet's native 2-level continuation indent; normalizing that is a future job for the `KotlinFormatter` seam (ADR-019), not baked into M8. Removing a token leaves any dangling references to fall back gracefully at render/codegen rather than being rewritten, a deliberate choice, since removal (unlike rename) has no obvious replacement target.
+
+### ADR-021 through ADR-040 — Post-Phase-1 decisions
+
+Full text for ADR-021 onward lives in `_docs/DECISIONS.md` in the repository. Summaries below.
+
+**ADR-021 — Image resources: ResourceRef, classpath strategy.** Images are modeled as `ResourceRef`s resolved from the project's `assets/` sidecar. Desktop export copies assets to `src/main/resources/`. The Phase-2 migration to `Res.drawable` (KMP resources API) is in ADR-036/ADR-021 amendment.
+
+**ADR-022 — Packaging: vanilla jpackage.** Compose Desktop's native distributions via jpackage over Conveyor. Per-OS signing in a tagged release workflow (`.github/workflows/release.yml`). No auto-update (contradicts ADR-011).
+
+**ADR-023 — Editor preferences: `core/prefs`.** A dedicated preferences module with its own `prefsVersion`, independent of `.vforge` `schemaVersion`. Panels are resizable (not dockable) in Phase 1; layout persists via `PreferencesStore` using `GuardedWriter`.
+
+**ADR-024 — Reusable user components: reference-not-inline.** A `vforge.userComponent` node holds only a component id; the definition is resolved at render and codegen time. Extract is a `CompositeCommand`. Parameters deferred. Amendment: component library as per-file config-dir store (ADR-033).
+
+**ADR-025 — Crash recovery: autosave sidecar.** One `recovery.json` in the config dir, written while dirty and cleared only on a clean state. Loading is total (corrupt → no recovery). Separates recovery (user work) from preferences (chrome).
+
+**ADR-026 — Device preview frames: profile registry.** `DeviceProfile` ids are self-describing (`desktop_1280x800`, `custom_WxH`, `android_*`). Profile selection is an undoable command on `Screen.previewProfile`. Amendment (#220): profiles moved onto `TargetDefinition` for Phase-2 Android density and insets.
+
+**ADR-027 — Root-agnostic node editing.** All node commands point at `rootId` (a screen or component id) via `Project.updateRoot(id)`. Commands were previously `screenId`-only. Enables component-in-place editing.
+
+**ADR-028 — Component parameters: `PropValue.ParamRef`.** A `{"kind":"param"}` value references a named parameter of the enclosing `ComponentDef`. Forward-incompatible → schema 2 / `M1to2`.
+
+**ADR-029 — Safe regeneration: export manifest.** A `.viewforge/manifest.json` records owned paths. Re-export replaces owned files, deletes orphans, and refuses to touch unowned files. Header fallback for adopting an earlier plain export.
+
+**ADR-030 — Responsive overrides on the node.** `Node.responsive: Map<String, Map<String, PropValue>>` — outer key is a breakpoint id, inner map is prop-name → override value. Base `props` is the compact default. Semantically forward-incompatible → schema 7 / `M6to7`. Breakpoint thresholds owned by the target (ADR-037).
+
+**ADR-031 — Editor chrome: Material 3, not Jewel.** Jewel requires JetBrains Runtime, complicating packaging. Material 3 is already wired with an independent light/dark chrome toggle.
+
+**ADR-032 — Re-opening own output.** Supported only via the IR sidecar (`.viewforge/project.vforge`) and manifest ownership gate — not by parsing Kotlin. Fails loud if the sidecar or manifest is absent/corrupt.
+
+**ADR-033 — Cross-project component library.** `library/<id>.json` files in `ConfigDir`, one per `ComponentDef`. Dropped into a document by copy-on-use (not live reference), so `.vforge` stays self-contained. Amendment (#234): bundles the transitive closure; drag-from-library lands the drop first, then prompts for a name.
+
+**ADR-034 — Read-only data binding.** `Screen.state` / `ComponentDef.state` hold typed, sample-backed `StateField`s. `PropValue.StateBinding(path)` is a structural path navigated by lookup, never evaluated (PF-4). `vforge.repeat` renders its template per sample row. Schema 3→6 (nested lists, component-local state, interactive events each claim a version).
+
+**ADR-035 — Interactive state and events: closed action model.** `Action` is a sealed hierarchy (`SetState`, `Toggle`, `Adjust`, `AppendRow`, `RemoveRow`, `Navigate`). No evaluator — dispatch is a `when` over the closed type. Runs in C13 run-mode only; design canvas stays static. Light per-project acknowledgment (not a hard opt-in). Schema 6 / `M5to6`.
+
+**ADR-036 — KMP multi-target exporter.** `MultiplatformExporter` routes files via `TargetDefinition.sourceSetFor()`. `commonMain` for shared screens/components; `jvmMain`, `androidMain`, `wasmJsMain` for target entries. One exporter, N targets.
+
+**ADR-037 — Responsive codegen: `BoxWithConstraints` branching.** The base `props` value is emitted unconditionally; each override breakpoint wraps the overriding prop in a `BoxWithConstraints { if (maxWidth < threshold.dp) … else … }` block. Thresholds are owned by `AndroidTarget.breakpoints`. Fail-loud on base-absent overrides; custom-emission nodes emit `val`s so overridden props hoist cleanly.
+
+**ADR-038 — Android compile gate: in-process, no SDK.** `CompilationTest` in `:packages:compose:test` compiles the generated `androidMain`/`commonMain` output against Compose-Android using kctfork. No Android SDK, no emulator. Covers navigation, state, responsive, dropdowns, and component-local state.
+
+**ADR-039 — Screen-to-screen navigation.** `Navigate(screenId)` action generates an injected `onNavigate: (String) -> Unit` callback on navigating screens, and a generated `App()` `when`-host that switches the active screen. No navigation library, no `.vforge` schema change (`Action.Navigate` was already in schema v6). Live canvas preview switching in run-mode.
+
+**ADR-040 — Web target (Kotlin/Wasm): `CanvasBasedWindow`, two-tier CI.** `WasmTarget` routes `Main.kt` to `wasmJsMain`. `CanvasBasedWindow` is `@ExperimentalComposeUiApi`; generated files emit `@file:OptIn(ExperimentalComposeUiApi::class)`. Browser entry loads `app.js` from `index.html`. CI: structural tests on Forgejo (no browser) + `wasmJsBrowserTest` via headless Chrome on GitHub Actions. No schema change.
 
 ## Adding a new decision
 

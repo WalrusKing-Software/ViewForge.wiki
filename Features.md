@@ -2,12 +2,14 @@
 
 This page catalogs ViewForge's user-visible capabilities with acceptance criteria, so each one can be turned into an issue directly.
 
-## Status (v0.1.0-alpha-1)
+## Status (v0.4.0-alpha-1)
 
-**Every P0, P1, and P2 feature listed below shipped in v0.1.0-alpha-1 (Phase 1, Compose Desktop).** The tables are the acceptance spec each feature was built and tested against. Items explicitly scoped to a later phase remain unbuilt and are called out inline:
+All P0, P1, and P2 features listed below have shipped. Features that were scoped to later phases and have since shipped are noted inline.
 
-- **Phase 2+:** `I9` responsive overrides, `G9` per-target source-set routing, `NavigationBar`.
-- **Phase 5:** `F4`–`F6` dynamic framework-package loading, manager UI, and SDK.
+- **Phase 1 (v0.1.0-alpha-1):** all P0/P1/P2 desktop features.
+- **Phase 2 (v0.3.0-alpha-1):** `I9` responsive overrides, `G9` per-target source-set routing, `G11` referential-completeness export gate, `NavigationBar` (Phase 2), Android accessibility advisories.
+- **Phase 4 (v0.4.0-alpha-1):** Kotlin/Wasm browser export; web frame profiles; QA fixes for multi-select, responsive fan-out, and stranded-override prevention.
+- **Phase 5:** `F4`–`F6` dynamic framework-package loading, manager UI, and SDK (future).
 - **Deferred (P3):** `H6` import theme from existing Kotlin (needs parsing).
 
 **Image import (#141):** the inspector's `Image` source picker offers **Import image…**, which copies a file off disk into the project's sidecar `assets/` directory and points the node at it in one undoable step. It requires a saved project (assets are copied beside the `.vforge` file), and is hardened per Security §7 — a size/dimension cap rejects oversized files and decompression bombs before decode, the format is sniffed from content rather than the extension, and the image is re-encoded on import to strip EXIF/other metadata. The Gradle export copies referenced assets so an exported project runs unmodified (ADR-021).
@@ -92,8 +94,8 @@ The Phase 1 component set is deliberately small. Resist expanding this list befo
 | I5 | Live update | P0 | Canvas reflects edits within one frame; no apply button. |
 | I6 | Raw expression escape hatch | P1 | Advanced-only; node flagged unverified; canvas shows a placeholder. |
 | I7 | Reset to default | P1 | Per-prop revert. |
-| I8 | Validation feedback | P1 | Invalid values are shown inline before codegen ever runs. |
-| I9 | Responsive overrides | P2 | Per-breakpoint prop values (needed for Phase 2). |
+| I8 | Validation feedback | P1 | Invalid values are shown inline before codegen ever runs. A non-blocking **Advisories** section in the inspector flags missing `contentDescription` on images/icons, tappable controls below the 48dp touch target, and stranded responsive overrides (an override with no base value). Each advisory may carry inline fix actions. |
+| I9 | Responsive overrides | P2 | Per-breakpoint prop values. **Shipped in Phase 2** — a toolbar breakpoint selector pins the canvas to one breakpoint; the inspector edits that breakpoint's overrides; codegen emits `BoxWithConstraints` branching. Multi-select responsive edits fan out to all selected nodes. Setting an override auto-fills the base when absent. |
 
 ## Document and history
 
@@ -132,8 +134,9 @@ The Phase 1 component set is deliberately small. Resist expanding this list befo
 | G6 | Generated-file header | P0 | Names source file, schema version, and warns about hand-edits. |
 | G7 | Formatting pass on output | P0 | ktlint/spotless applied; output is idiomatic, not merely valid. |
 | G8 | Copy composable to clipboard | P1 | For pasting into an existing project. |
-| G9 | Per-target source-set routing | P1 | Phase 2 and later: files land in `commonMain` versus `androidMain` correctly. |
+| G9 | Per-target source-set routing | P1 | **Shipped in Phase 2/4** — files land in `commonMain`, `androidMain`, or `wasmJsMain` correctly via `TargetDefinition.sourceSetFor()`. |
 | G10 | Regeneration into an owned directory | P1 | Wholesale regeneration is safe and does not clobber user files. |
+| G11 | Referential-completeness export gate | P1 | **Shipped in Phase 2** — exporting a project that references a component it does not contain is refused up-front with a located report of every dangling reference, rather than producing a partial or non-compiling export. |
 
 ## Editor shell
 
